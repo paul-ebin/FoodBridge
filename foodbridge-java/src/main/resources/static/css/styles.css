@@ -1,0 +1,41 @@
+body {
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+[id="live-surplus"],
+[id="workflow"],
+[id="safety"] {
+  scroll-margin-top: 6rem;
+}
+
+h1, h2, h3, h4, .brand-wordmark {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  border-color: #e2e8f0;
+  border-radius: 0.75rem;
+}
+
+.btn-success {
+  background-color: #047857;
+  border-color: #047857;
+}
+
+.btn-success:hover {
+  background-color: #065f46;
+  border-color: #065f46;
+}
+
+.food-thumb {
+  height: 180px;
+  object-fit: cover;
+  background-color: #f1f5f9;
+}

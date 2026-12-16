@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodBridge — Centralized Food Donation Platform</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="bg-light text-dark">
+  <header class="bg-white border-bottom sticky-top">
+    <div class="container py-3 d-flex align-items-center justify-content-between gap-4">
+      <a href="#top" class="brand-wordmark text-decoration-none text-dark fw-bold fs-5">FoodBridge</a>
+      <nav class="d-none d-md-flex align-items-center gap-4 small fw-medium text-secondary" id="public-nav">
+        <a href="#live-surplus" class="text-decoration-none text-secondary public-nav-link" data-section="live-surplus">Live Surplus</a>
+        <a href="#workflow" class="text-decoration-none text-secondary public-nav-link" data-section="workflow">Workflow</a>
+        <a href="#safety" class="text-decoration-none text-secondary public-nav-link" data-section="safety">Food Safety</a>
+      </nav>
+      <div class="d-flex align-items-center gap-2" id="header-actions">
+        <button type="button" class="btn btn-success btn-sm px-3" id="open-auth-btn">Sign In / Register</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <!-- Auth Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">FoodBridge Account Access</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" id="tab-login-btn" data-bs-toggle="tab" data-bs-target="#tab-login" type="button">Sign In</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="tab-register-btn" data-bs-toggle="tab" data-bs-target="#tab-register" type="button">Register</button>
+            </li>
+          </ul>
+          <div id="auth-error" class="alert alert-danger d-none py-2 small"></div>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-login">
+              <form id="login-form" class="vstack gap-3">
+                <div>
+                  <label class="form-label small fw-medium">Email address</label>
+                  <input type="email" class="form-control" id="login-email" required />
+                </div>
+                <div>
+                  <label class="form-label small fw-medium">Password</label>
+                  <input type="password" class="form-control" id="login-password" required />
+                </div>
+                <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                  <span class="small text-secondary w-100">Quick Fill Seeded Accounts (password: <code>password123</code>):</span>
+                  <button type="button" class="btn btn-outline-secondary btn-sm demo-fill" data-email="donor@foodbridge.org">Donor (Salem)</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm demo-fill" data-email="ngo@foodbridge.org">Verified NGO</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm demo-fill" data-email="pending@foodbridge.org">Pending NGO</button>
+                  <button type="button" class="btn btn-outline-secondary btn-sm demo-fill" data-email="admin@foodbridge.org">Admin</button>
+                </div>
+                <div class="d-flex justify-content-end">
+                  <button type="submit" class="btn btn-success">Sign In</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="tab-pane fade" id="tab-register">
+              <form id="register-form" class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Account Role</label>
+                  <select class="form-select" id="reg-role">
+                    <option value="DONOR">Donor (Restaurant / Hall / Hostel)</option>
+                    <option value="NGO">NGO / Charitable Organization</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Full Name</label>
+                  <input type="text" class="form-control" id="reg-fullname" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Email</label>
+                  <input type="email" class="form-control" id="reg-email" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Phone</label>
+                  <input type="text" class="form-control" id="reg-phone" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Password (min 6 chars)</label>
+                  <input type="password" class="form-control" id="reg-password" minlength="6" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Organization Name</label>
+                  <input type="text" class="form-control" id="reg-orgname" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">Organization Type</label>
+                  <input type="text" class="form-control" id="reg-orgtype" placeholder="Restaurant / Marriage Hall / Shelter" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label small fw-medium">City</label>
+                  <input type="text" class="form-control" id="reg-city" required />
+                </div>
+                <div class="col-12">
+                  <label class="form-label small fw-medium">Street Address</label>
+                  <input type="text" class="form-control" id="reg-address" required />
+                </div>
+                <div class="col-12 d-none" id="reg-ngo-doc-group">
+                  <label class="form-label small fw-medium">NGO Registration / Trust Deed Number</label>
+                  <input type="text" class="form-control font-mono" id="reg-doc" placeholder="e.g. TN-NGO-2024-8821" />
+                </div>
+                <div class="col-12 d-flex justify-content-end">
+                  <button type="submit" class="btn btn-success">Create Account</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
